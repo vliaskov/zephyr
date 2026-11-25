@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ISO RX buffer leak reproducer (BIS receiver)"
+
+config REPRO_MODE
+	int "0 = BIG sync lost, 1 = bt_iso_big_terminate()"
+	default 0
+	range 0 1
+
+config REPRO_BROADCAST_NAME
+	string "Name of the broadcaster to sync to"
+	default "BIS-REPRO"
+
+config REPRO_WAIT_S
+	int "Mode 0: seconds to wait for the broadcast to be stopped"
+	default 120
+
+source "Kconfig.zephyr"
